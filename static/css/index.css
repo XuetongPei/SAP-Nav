@@ -47,13 +47,6 @@ body {
   font-family: 'Noto Sans', sans-serif;
 }
 
-/* Figure sections (teaser, method): wider than the 960px page container, so
-   both the figure and its caption get more room. */
-.container.is-figure-wide {
-  width: 96vw;
-  max-width: 1400px;
-}
-
 .footer .icon-link {
     font-size: 25px;
     color: var(--text-secondary);
@@ -79,21 +72,6 @@ body {
 .hero {
   position: relative;
   overflow: hidden;
-}
-
-.hero.is-light {
-  background: var(--background-secondary);
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.hero-body {
-  padding: 4rem 1.5rem;
-}
-
-.teaser .hero-body {
-  padding-top: 2rem;
-  padding-bottom: 4rem;
 }
 
 
@@ -337,11 +315,6 @@ body {
   font-family: 'Noto Sans', sans-serif;
 }
 
-/* Bulma greys the headings inside the light hero bands; keep one colour. */
-.title.is-3 {
-  color: #363636 !important;
-}
-
 /* Content Improvements */
 .content.has-text-justified {
   font-size: 1.25rem;
@@ -408,10 +381,9 @@ pre {
   border-radius: var(--border-radius) !important;
   padding: 1.5rem !important;
   /* Type as on the GenCOPE page (Bulma's stock `pre`): monospace, 0.875rem,
-     line height 1.5. Keep every BibTeX line intact: no wrapping, and the vw
-     term shrinks the type on narrower windows so the longest line
-     (126 chars) still fits the block without sideways scroll. */
-  font-size: min(0.875rem, 1.15vw) !important;
+     line height 1.5. Lines are not wrapped; a line longer than the block
+     scrolls sideways, as it does there. */
+  font-size: 0.875rem !important;
   line-height: 1.5;
   color: #000000 !important;
   white-space: pre !important;
@@ -425,6 +397,13 @@ code {
   font-size: inherit !important;
   white-space: inherit !important;
   font-family: monospace !important;
+}
+
+/* The citation block sits 1.5rem inside the 960px container on each side,
+   which is where the GenCOPE page's BibTeX block ends up. */
+#BibTeX > .container {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
 /* BibTeX Section Improvements */
@@ -659,10 +638,6 @@ code {
 
 /* Mobile Responsive Improvements */
 @media screen and (max-width: 768px) {
-  .hero-body {
-    padding: 2rem 1rem;
-  }
-  
   .publication-header .hero-body {
     padding: 3rem 1rem 2rem;
   }
@@ -725,10 +700,6 @@ code {
     padding: 1rem;
   }
   
-  .teaser .hero-body {
-    padding: 1rem;
-  }
-  
   .content.has-text-justified {
     font-size: 1rem;
   }
@@ -737,10 +708,6 @@ code {
 @media screen and (max-width: 480px) {
   .publication-title {
     font-size: 2rem !important;
-  }
-  
-  .hero-body {
-    padding: 1.5rem 0.75rem;
   }
   
   .more-works-container {
@@ -766,10 +733,6 @@ code {
 
 /* Tablet Responsive */
 @media screen and (min-width: 769px) and (max-width: 1024px) {
-  .hero-body {
-    padding: 3rem 2rem;
-  }
-  
   .publication-header .hero-body {
     padding: 4rem 2rem 3rem;
   }
