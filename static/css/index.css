@@ -190,31 +190,13 @@ body {
     margin-top: 1rem;
 }
 
+/* Author links as on the GenCOPE page: light blue, underlined on hover. */
 .publication-authors a {
-   color: var(--primary-color) !important;
-   text-decoration: none;
-   font-weight: 600;
-   transition: var(--transition);
-   position: relative;
-}
-
-.publication-authors a::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -2px;
-    left: 0;
-    background: var(--gradient-accent);
-    transition: var(--transition);
-}
-
-.publication-authors a:hover::after {
-    width: 100%;
+   color: hsl(204, 86%, 53%) !important;
 }
 
 .publication-authors a:hover {
-    color: var(--primary-hover) !important;
+    text-decoration: underline;
 }
 
 .author-block {
@@ -382,20 +364,18 @@ body {
 }
 
 /* Prose links (the LangMap references) take the colour of the text around
-   them; the underline is what marks them as links. */
+   them and carry no underline; one appears on hover only. */
 .content.has-text-justified a:not(.button),
 a.prose-link {
   color: inherit !important;
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  transition: var(--transition);
+  text-decoration: none;
 }
 
 .content.has-text-justified a:not(.button):hover,
 a.prose-link:hover {
-  text-decoration-thickness: 3px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Body copy across the page: larger, pure black.
@@ -441,10 +421,12 @@ pre {
   border: 1px solid var(--border-color) !important;
   border-radius: var(--border-radius) !important;
   padding: 1.5rem !important;
-  /* Keep every BibTeX line intact: no wrapping, and sized so the longest
-     line (126 chars) still fits the widened block without sideways scroll. */
-  font-size: min(1.1rem, 1.15vw) !important;
-  line-height: 1.6;
+  /* Type as on the GenCOPE page (Bulma's stock `pre`): monospace, 0.875rem,
+     line height 1.5. Keep every BibTeX line intact: no wrapping, and the vw
+     term shrinks the type on narrower windows so the longest line
+     (126 chars) still fits the block without sideways scroll. */
+  font-size: min(0.875rem, 1.15vw) !important;
+  line-height: 1.5;
   color: #000000 !important;
   white-space: pre !important;
   overflow-x: auto;
@@ -456,7 +438,7 @@ code {
   color: #000000 !important;
   font-size: inherit !important;
   white-space: inherit !important;
-  font-family: 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace !important;
+  font-family: monospace !important;
 }
 
 /* BibTeX Section Improvements */
@@ -480,10 +462,14 @@ code {
 .copy-bibtex-btn {
   background: var(--primary-color);
   color: white;
-  border: none;
+  /* Same box as the header buttons (Bulma's .button): 1rem type, 2.5em high,
+     1px border, 1.25em side padding. Colours stay this button's own. */
+  border: 1px solid transparent;
   border-radius: var(--border-radius);
-  padding: 0.95rem 1.6rem;
-  font-size: 1.2rem;
+  height: 2.5em;
+  padding: calc(0.5em - 1px) 1.25em;
+  font-size: 1rem;
+  line-height: 1.5;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
@@ -726,14 +712,9 @@ code {
   /* Phone screens are too narrow to hold a 126-char line at a readable
      size — wrap there rather than shrink into illegibility. */
   pre {
-    font-size: 0.95rem !important;
+    font-size: 0.875rem !important;
     white-space: pre-wrap !important;
     word-wrap: break-word !important;
-  }
-
-  .copy-bibtex-btn {
-    padding: 0.75rem 1.1rem;
-    font-size: 1rem;
   }
   
   .more-works-container {
