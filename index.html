@@ -47,7 +47,7 @@
   </noscript>
   
   <!-- Fonts - Optimized loading -->
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans&family=Inter:wght@400;500;600;700;800&family=Noto+Sans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans&family=Noto+Sans&display=swap" rel="stylesheet">
   
   <!-- Defer non-critical JavaScript -->
   <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -129,7 +129,7 @@
     <div class="hero-body">
       <img src="static/images/teaser.jpg" alt="SAP-Nav teaser: active perception for hierarchical open-vocabulary object navigation" style="width: 100%;"/>
       <h2 class="subtitle has-text-centered">
-        SAP-Nav introduces <b>active perception</b> into hierarchical open-vocabulary object navigation (OVON), where goals span scene-, room-, region-, and
+        SAP-Nav introduces active perception into hierarchical open-vocabulary object navigation (OVON), where goals span scene-, room-, region-, and
         instance-level specifications. Unlike passive methods relying on observations encountered during navigation, SAP-Nav
         actively seeks informative viewpoints to build a queryable spatial semantic representation online and identify the
         intended target.
@@ -152,15 +152,15 @@
             <a href="https://bo-miao.github.io/LangMap/" target="_blank" rel="noopener">LangMap</a>
             has formalized this setting, reliably solving it under partial observations remains challenging: spatial grounding
             requires persistent environment-level evidence, whereas target verification requires clear and discriminative candidate
-            views. We present <b>SAP-Nav</b>, a fully online, zero-shot framework that addresses both requirements through active
-            perception. SAP-Nav incrementally constructs a <b>Q</b>ueryable <b>S</b>patial-<b>S</b>emantic <b>R</b>epresentation
+            views. We present SAP-Nav, a fully online, zero-shot framework that addresses both requirements through active
+            perception. SAP-Nav incrementally constructs a Queryable Spatial-Semantic Representation
             (QSSR) from actively acquired room views, enabling spatial semantic queries from any explored location. It further
-            employs <b>A</b>ctive <b>V</b>iewpoint <b>V</b>erification (AVV) to assess whether the current observation provides
+            employs Active Viewpoint Verification (AVV) to assess whether the current observation provides
             sufficient evidence and, when necessary, reposition the agent to a more informative viewpoint before verifying
             candidates against category and attribute constraints. Although designed for hierarchical OVON, SAP-Nav supports both
             hierarchical and standard category-level OVON without task-specific training or precomputed scene maps. Experiments on
-            LangMap and HM3D-OVON show that SAP-Nav achieves the overall best performance, including a <b>12.2% improvement in
-            SR</b> over training-based methods on region-level navigation. Real-world robot experiments further demonstrate its
+            LangMap and HM3D-OVON show that SAP-Nav achieves the overall best performance, including a 12.2% improvement in
+            SR over training-based methods on region-level navigation. Real-world robot experiments further demonstrate its
             practical feasibility.
           </p>
         </div>
@@ -174,12 +174,12 @@
 <!-- Method -->
 <section class="section">
   <div class="container is-figure-wide">
-    <h2 class="title is-3 has-text-centered">Method</h2>
+    <h2 class="title is-3 has-text-centered">Overall Framework</h2>
     <img src="static/images/framework.jpg" alt="Overview of SAP-Nav: QSSR builds a queryable spatial-semantic representation online; AVV closes the verification loop" loading="lazy" style="width: 100%;"/>
     <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
-      <b>Overview of SAP-Nav.</b> Given egocentric RGB-D observations, odometry, and an instruction at any granularity,
-      SAP-Nav operates through two active-perception modules: <b>QSSR</b> converts actively acquired online observations into
-      a queryable spatial semantic representation, from room segmentation to sub-room semantics, and <b>AVV</b> closes the
+      Given egocentric RGB-D observations, odometry, and an instruction at any granularity,
+      SAP-Nav operates through two active-perception modules: QSSR converts actively acquired online observations into
+      a queryable spatial semantic representation, from room segmentation to sub-room semantics, and AVV closes the
       verification loop by assessing viewpoint sufficiency, actively repositioning to informative views, and verifying
       candidates against the goal category and attributes; rejected candidates are blacklisted and exploration continues.
     </h2>
@@ -197,8 +197,8 @@
     <img src="static/images/real_world.jpg" alt="Real-world deployment on a quadruped robot executing hierarchical OVON instructions" loading="lazy" style="width: 100%;"/>
     <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
       SAP-Nav executes hierarchical OVON instructions in indoor scenes on a quadruped robot.
-      <b>Room-level:</b> a pillow found in the kitchen is rejected for mismatching the instructed room, and the target is localized
-      in the living room. <b>Instance-level:</b> an ambiguous, occluded observation triggers viewpoint selection, and the potted
+      Room-level: a pillow found in the kitchen is rejected for mismatching the instructed room, and the target is localized
+      in the living room. Instance-level: an ambiguous, occluded observation triggers viewpoint selection, and the potted
       plant with slender leaves is verified from an informative view.
     </h2>
   </div>
@@ -212,7 +212,6 @@
 <section class="section">
   <div class="container">
     <h2 class="title is-3 has-text-centered">Simulation Demonstrations</h2>
-    <p class="subtitle is-6 has-text-centered">Episode visualizations at each instruction granularity: egocentric view, QSSR room semantics, and AVV viewpoint selection &amp; verification.</p>
     <div class="container is-max-desktop">
       <div style="margin-bottom: 2.5rem;">
         <h3 class="title is-4 has-text-centered">Scene-Level <a class="prose-link" href="https://bo-miao.github.io/LangMap/" target="_blank" rel="noopener">(LangMap)</a></h3>

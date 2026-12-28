@@ -29,7 +29,8 @@ html {
 }
 
 body {
-  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Body copy in the GenCOPE page's body font. */
+  font-family: 'Noto Sans', sans-serif;
   color: var(--text-primary);
   line-height: 1.6;
   font-size: 16px;
@@ -93,10 +94,6 @@ body {
 .teaser .hero-body {
   padding-top: 2rem;
   padding-bottom: 4rem;
-}
-
-.teaser {
-  font-family: 'Inter', sans-serif;
 }
 
 
@@ -356,12 +353,12 @@ body {
   margin-bottom: 1.5rem;
 }
 
-/* Prose links (the LangMap references) take the colour of the text around
-   them and carry no underline; one appears on hover only. */
+/* Prose links (the LangMap references) take the colour and weight of the
+   text around them and carry no underline; one appears on hover only. */
 .content.has-text-justified a:not(.button),
 a.prose-link {
   color: inherit !important;
-  font-weight: 600;
+  font-weight: inherit;
   text-decoration: none;
 }
 
@@ -379,10 +376,6 @@ a.prose-link:hover {
   font-size: 1.25rem !important;
   line-height: 1.7;
   color: #000000 !important;
-}
-
-.section p.subtitle.is-6 {
-  font-size: 1.15rem !important;
 }
 
 /* Footer Improvements */
