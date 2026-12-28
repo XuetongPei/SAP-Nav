@@ -315,11 +315,16 @@ body {
   font-family: 'Noto Sans', sans-serif;
 }
 
-/* Content Improvements */
-.content.has-text-justified {
-  font-size: 1.25rem;
-  line-height: 1.8;
-  color: #000000;
+/* Body copy as on GenCOPE: Noto Sans regular, 16px, 24px line height,
+   and Bulma's default dark grey, at every viewport width. */
+.content.has-text-justified,
+.section .subtitle,
+.hero .subtitle {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #4a4a4a;
 }
 
 .content.has-text-justified p {
@@ -339,16 +344,6 @@ a.prose-link {
 a.prose-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-/* Body copy across the page: larger, pure black.
-   Covers the abstract, figure captions and the citation intro line. */
-.section .subtitle,
-.hero .subtitle,
-.bibtex-intro {
-  font-size: 1.25rem !important;
-  line-height: 1.7;
-  color: #000000 !important;
 }
 
 /* Footer Improvements */
@@ -374,29 +369,10 @@ a.prose-link:hover {
   text-decoration: underline;
 }
 
-/* BibTeX Styling */
-pre {
-  background: var(--background-accent) !important;
-  border: 1px solid var(--border-color) !important;
-  border-radius: var(--border-radius) !important;
-  padding: 1.5rem !important;
-  /* Type as on the GenCOPE page (Bulma's stock `pre`): monospace, 0.875rem,
-     line height 1.5. Lines are not wrapped; a line longer than the block
-     scrolls sideways, as it does there. */
-  font-size: 0.875rem !important;
+/* GenCOPE uses Bulma's stock pre/code styling. Match its inherited line
+   height too; long lines scroll within the block at every screen size. */
+#BibTeX pre {
   line-height: 1.5;
-  color: #000000 !important;
-  white-space: pre !important;
-  overflow-x: auto;
-  box-shadow: var(--shadow-sm);
-}
-
-code {
-  background: var(--background-accent) !important;
-  color: #000000 !important;
-  font-size: inherit !important;
-  white-space: inherit !important;
-  font-family: monospace !important;
 }
 
 /* The citation block sits 1.5rem inside the 960px container on each side,
@@ -416,11 +392,6 @@ code {
 
 .bibtex-header .title {
   margin-bottom: 0 !important;
-}
-
-.bibtex-intro {
-  color: var(--text-primary);
-  margin-bottom: 1rem;
 }
 
 .copy-bibtex-btn {
@@ -669,14 +640,6 @@ code {
     font-size: 1.25rem !important;
   }
   
-  /* Phone screens are too narrow to hold a 126-char line at a readable
-     size — wrap there rather than shrink into illegibility. */
-  pre {
-    font-size: 0.875rem !important;
-    white-space: pre-wrap !important;
-    word-wrap: break-word !important;
-  }
-  
   .more-works-container {
     bottom: 2rem;
     right: 1rem;
@@ -700,9 +663,6 @@ code {
     padding: 1rem;
   }
   
-  .content.has-text-justified {
-    font-size: 1rem;
-  }
 }
 
 @media screen and (max-width: 480px) {
