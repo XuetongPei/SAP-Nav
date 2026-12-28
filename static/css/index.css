@@ -39,26 +39,11 @@ body {
 }
 
 
-/* Modern Button Styles */
-.button {
-  border-radius: var(--border-radius) !important;
-  font-weight: 600 !important;
-  transition: var(--transition) !important;
-  border: 2px solid transparent !important;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Header action buttons (arXiv / BibTeX / Code): larger type and hit area. */
+/* Header action buttons (arXiv / BibTeX / Code): Bulma's stock dark rounded
+   button, as on https://paperreview99.github.io/GenCOPE/, in that page's
+   body font. Shape, size and colours come from bulma.min.css. */
 .publication-links .button {
-  font-size: 1.1rem !important;
-  height: auto !important;
-  padding: 0.4em 1em !important;
-}
-
-.publication-links .button .icon {
-  font-size: 1.1em;
-  margin-right: 0.15em;
+  font-family: 'Noto Sans', sans-serif;
 }
 
 /* Figure sections (teaser, method): wider than the 960px page container, so
@@ -66,24 +51,6 @@ body {
 .container.is-figure-wide {
   width: 96vw;
   max-width: 1400px;
-}
-
-.button.is-dark {
-  background: var(--text-primary) !important;
-  border: none !important;
-  color: white !important;
-  box-shadow: var(--shadow-md);
-}
-
-.button.is-dark:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-  background: var(--primary-color) !important;
-}
-
-.button.is-dark:active {
-  transform: translateY(0);
-  box-shadow: var(--shadow-md);
 }
 
 .footer .icon-link {
@@ -98,7 +65,8 @@ body {
 }
 
 .link-block a {
-    margin: 8px 4px;
+    margin-top: 5px;
+    margin-bottom: 5px;
 }
 
 .dnerf {
@@ -264,6 +232,8 @@ body {
   left: 50%;
   transform: translateX(-50%);
   font-size: clamp(0.9rem, 1.9vw, 1.25rem) !important;
+  /* The affiliations follow directly underneath, with no gap. */
+  margin-bottom: 0;
 }
 
 .publication-authors.is-one-line .author-block {
@@ -737,31 +707,22 @@ code {
     white-space: normal;
   }
   
+  /* Authors and affiliations keep the desktop size (1.25rem), as on the
+     GenCOPE page. */
   .publication-authors {
-    font-size: 1rem !important;
+    font-size: 1.25rem !important;
   }
 
   /* Too narrow for one line — fall back to wrapping. */
   .publication-authors.is-one-line {
     white-space: normal;
-    font-size: 1rem !important;
+    font-size: 1.25rem !important;
   }
 
   .publication-authors.is-affiliations {
-    font-size: 1.05rem !important;
+    font-size: 1.25rem !important;
   }
   
-  .button {
-    margin: 0.25rem !important;
-    font-size: 0.875rem !important;
-    padding: 0.75rem 1rem !important;
-  }
-
-  .publication-links .button {
-    font-size: 1.05rem !important;
-    padding: 0.45em 1em !important;
-  }
-
   /* Phone screens are too narrow to hold a 126-char line at a readable
      size — wrap there rather than shrink into illegibility. */
   pre {
@@ -834,16 +795,6 @@ code {
     right: 0;
     width: calc(100vw - 2rem);
     max-width: 90vw;
-  }
-  
-  .link-block {
-    display: block;
-    margin-bottom: 0.5rem;
-  }
-  
-  .button {
-    width: 100%;
-    justify-content: center;
   }
 }
 
